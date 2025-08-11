@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareCircle Caregiver — Forgot Password</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #28a745;
+      --primary-light: #5cb85c;
+      --primary-dark: #218838;
+      --secondary: #6c757d;
+      --light: #f8f9fa;
+      --dark: #343a40;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --card-radius: 20px;
+      --max-width: 480px;
+      --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 15px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4f0f9 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem;
+      position: relative;
+    }
+
+    @media (max-width: 992px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        margin: 1rem;
+      }
+    }
+
+    /* Hero Section */
+    .auth-hero {
+      position: relative;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      height: 100%;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+    }
+
+    .auth-hero:hover {
+      transform: translateY(-5px);
+    }
+
+    .auth-hero .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      transition: transform 8s cubic-bezier(0.25, 0.45, 0.45, 0.95);
+    }
+
+    .auth-hero:hover .hero-bg {
+      transform: scale(1.05);
+    }
+
+    .auth-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(40, 167, 69, 0.75), rgba(25, 135, 84, 0.65));
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 3rem;
+      left: 3rem;
+      color: white;
+      z-index: 10;
+      max-width: 80%;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content h2 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 0;
+    }
+
+    /* Auth Card */
+    .auth-card-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 2rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: var(--max-width);
+      background: var(--glass-bg);
+      border-radius: var(--card-radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    .auth-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
+      transition: var(--transition);
+    }
+
+    .logo-circle:hover {
+      transform: rotate(15deg) scale(1.1);
+    }
+
+    .auth-title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    /* Form Styles */
+    .form-label {
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 20px rgba(40, 167, 69, 0.2);
+      transition: var(--transition);
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Links */
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      color: var(--primary);
+      transform: translateX(-5px);
+    }
+
+    .back-link i {
+      margin-right: 0.5rem;
+    }
+
+    .help-text {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      text-align: center;
+      color: var(--secondary);
+    }
+
+    .help-text a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .help-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .auth-hero {
+        display: none;
+      }
+      
+      .auth-card {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .auth-card {
+        padding: 1.5rem;
+      }
+      
+      .auth-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Floating Animation */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .floating {
+      animation: float 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-container">
+    <!-- Hero Section -->
+    <div class="auth-hero" data-aos="fade-right" data-aos-duration="800">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h2>Reset Your CareCircle Password</h2>
+        <p>Secure access to your caregiver dashboard and patient management tools.</p>
+      </div>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="auth-card-wrapper">
+      <div class="auth-card" data-aos="fade-left" data-aos-duration="800">
+        <div class="logo-container">
+          <div class="logo-circle floating">
+            <i class="bi bi-shield-lock"></i>
+          </div>
+        </div>
+        
+        <h2 class="auth-title">Forgot Password?</h2>
+        <p class="auth-subtitle">Enter your email to receive a secure reset link</p>
+
+        <form id="resetForm" onsubmit="event.preventDefault(); sendReset()">
+          <div class="mb-4">
+            <label for="email" class="form-label">Email Address</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-envelope text-secondary"></i></span>
+              <input type="email" class="form-control" id="email" placeholder="caregiver@example.com" required>
+            </div>
+            <div class="form-text mt-2">We'll never share your email with anyone else.</div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span class="btn-text">Send Reset Link</span>
+          </button>
+        </form>
+
+        <a href="caregive_login.html" class="back-link">
+          <i class="bi bi-arrow-left"></i> Return to Caregiver Login
+        </a>
+
+        <div class="help-text mt-4">
+          <p>Didn't receive the email? Check your spam folder or <a href="mailto:support@carecircle.com">contact support</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize AOS animation
+    AOS.init({
+      once: true,
+      easing: 'ease-out-quart'
+    });
+
+    function sendReset() {
+      const form = document.getElementById('resetForm');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const spinner = submitBtn.querySelector('.spinner-border');
+      const btnText = submitBtn.querySelector('.btn-text');
+      
+      // Show loading state
+      spinner.classList.remove('d-none');
+      btnText.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Hide loading state
+        spinner.classList.add('d-none');
+        btnText.textContent = 'Link Sent!';
+        
+        // Show success message
+        const toast = document.createElement('div');
+        toast.className = 'position-fixed bottom-0 end-0 p-3';
+        toast.style.zIndex = '11';
+        toast.innerHTML = `
+          <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-success text-white">
+              <strong class="me-auto">Success</strong>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+              If this account exists, we've sent a password reset link to your email.
+            </div>
+          </div>
+        `;
+        document.body.appendChild(toast);
+        
+        // Remove toast after 5 seconds
+        setTimeout(() => {
+          toast.remove();
+          btnText.textContent = 'Send Reset Link';
+          submitBtn.disabled = false;
+        }, 5000);
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

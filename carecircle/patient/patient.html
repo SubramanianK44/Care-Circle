@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareCircle — Patient Login</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #e6f0ff;
+      --secondary: #3f37c9;
+      --accent: #4cc9f0;
+      --success: #4cc9f0;
+      --danger: #f72585;
+      --warning: #f8961e;
+      --dark: #212529;
+      --light: #f8f9fa;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --card-radius: 16px;
+      --max-width: 480px;
+      --shadow-sm: 0 4px 12px rgba(11, 41, 77, 0.08);
+      --shadow-md: 0 8px 24px rgba(11, 41, 77, 0.12);
+      --shadow-lg: 0 16px 48px rgba(11, 41, 77, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, #f8fbff 0%, #e9f2ff 100%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .split-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    @media (max-width: 992px) {
+      .split-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 1.5rem;
+      }
+    }
+
+    /* Left: Visual/Art Section */
+    .visual-section {
+      position: relative;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      min-height: 500px;
+      height: 100%;
+      box-shadow: var(--shadow-lg);
+      transform-style: preserve-3d;
+    }
+
+    .visual-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1580281657521-944a6a9b64dd?auto=format&fit=crop&w=1400&q=80");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.02);
+      transition: transform 8s cubic-bezier(0.25, 0.45, 0.45, 0.95);
+    }
+
+    .visual-section:hover .visual-bg {
+      transform: scale(1.08);
+    }
+
+    .visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.3), rgba(76, 201, 240, 0.15));
+      mix-blend-mode: multiply;
+    }
+
+    .visual-content {
+      position: absolute;
+      left: 2.5rem;
+      bottom: 2.5rem;
+      color: white;
+      z-index: 5;
+      max-width: 70%;
+      text-shadow: 0 4px 12px rgba(8, 20, 40, 0.4);
+    }
+
+    .visual-content h2 {
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.3;
+    }
+
+    .visual-content p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    /* Floating Badges */
+    .floating-badge {
+      position: absolute;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .floating-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .badge-subtitle {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    .badge-1 { top: 1.5rem; left: 1.5rem; }
+    .badge-2 { top: 1.5rem; right: 1.5rem; }
+    .badge-3 { right: 1.5rem; bottom: 1.5rem; }
+
+    /* Right: Login Card */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: var(--max-width);
+      background: var(--glass-bg);
+      border-radius: var(--card-radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .login-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    /* Brand/Logo */
+    .brand {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: var(--shadow-md);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-text h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: rgba(6, 20, 60, 0.6);
+    }
+
+    /* Form Elements */
+    .form-intro {
+      margin: 0 0 1.5rem;
+      color: rgba(6, 20, 60, 0.75);
+      font-size: 0.95rem;
+    }
+
+    .form-label {
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(12, 38, 77, 0.1);
+      box-shadow: none;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(6, 20, 60, 0.5);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .toggle-password:hover {
+      color: var(--primary);
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0;
+    }
+
+    .form-check {
+      display: flex;
+      align-items: center;
+    }
+
+    .form-check-input {
+      margin-right: 0.5rem;
+      cursor: pointer;
+    }
+
+    .form-check-label {
+      font-size: 0.85rem;
+      color: rgba(6, 20, 60, 0.7);
+      cursor: pointer;
+    }
+
+    .forgot-password {
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      border-radius: 12px;
+      padding: 0.85rem 1.5rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: var(--shadow-md);
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(13, 110, 253, 0.15);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(13, 110, 253, 0.05);
+      border-color: rgba(13, 110, 253, 0.3);
+    }
+
+    /* Social Login */
+    .social-login {
+      margin: 1.5rem 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .social-divider {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(6, 20, 60, 0.1);
+    }
+
+    .divider-text {
+      padding: 0 1rem;
+      font-size: 0.85rem;
+      color: rgba(6, 20, 60, 0.6);
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      color: var(--dark);
+      font-size: 1.1rem;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .social-btn.google { color: #ea4335; }
+    .social-btn.facebook { color: #1877f2; }
+    .social-btn.apple { color: #111; }
+
+    /* Footer Links */
+    .login-footer {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: rgba(6, 20, 60, 0.6);
+      text-align: center;
+    }
+
+    .login-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .login-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 992px) {
+      .visual-section {
+        display: none;
+      }
+      
+      .split-container {
+        padding: 1rem;
+      }
+      
+      .login-card {
+        padding: 1.75rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .btn-group {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+    }
+
+    /* Animations */
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+  </style>
+</head>
+
+<body>
+  <div class="split-container">
+    <!-- Left: Visual Section -->
+    <section class="visual-section animate__animated animate__fadeInLeft">
+      <div class="visual-bg" aria-hidden="true"></div>
+      <div class="visual-overlay"></div>
+
+      <!-- Floating Badges -->
+      <div class="floating-badge badge-1 animate__animated animate__fadeInDown">
+        <div class="badge-title">Verified Nurses</div>
+        <div class="badge-subtitle">Background checked & certified</div>
+      </div>
+
+      <div class="floating-badge badge-2 animate__animated animate__fadeInRight">
+        <div class="badge-title">24/7 Support</div>
+        <div class="badge-subtitle">Emergency assistance available</div>
+      </div>
+
+      <div class="floating-badge badge-3 animate__animated animate__zoomIn">
+        <div class="badge-title">1500+</div>
+        <div class="badge-subtitle">Families supported</div>
+      </div>
+
+      <!-- Visual Content -->
+      <div class="visual-content animate__animated animate__fadeInUp">
+        <h2 data-aos="fade-up" data-aos-delay="200">Care at home, with dignity</h2>
+        <p data-aos="fade-up" data-aos-delay="300">Book certified nurses and caregivers in a few taps. Real-time updates, medicine reminders, physiotherapy & more — all coordinated for your family.</p>
+      </div>
+    </section>
+
+    <!-- Right: Login Section -->
+    <section class="login-container">
+      <div class="login-card animate__animated animate__fadeInRight" data-aos="zoom-in" data-aos-delay="200">
+        <!-- Brand/Logo -->
+        <div class="brand">
+          <div class="logo">CC</div>
+          <div class="brand-text">
+            <h3>CareCircle</h3>
+            <p>Patient Portal</p>
+          </div>
+        </div>
+
+        <!-- Intro Text -->
+        <p class="form-intro">
+          Welcome back — enter your details to continue. Secure login and instant booking access.
+        </p>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <!-- Email Field -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input 
+              type="email" 
+              class="form-control" 
+              id="email" 
+              placeholder="your.email@example.com" 
+              required
+              autocomplete="username"
+            >
+            <div class="invalid-feedback">
+              Please enter a valid email address.
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="mb-2">
+            <label for="password" class="form-label">Password</label>
+            <div class="password-container">
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                placeholder="••••••••" 
+                required
+                autocomplete="current-password"
+                minlength="8"
+              >
+              <i class="bi bi-eye-fill toggle-password" id="togglePassword"></i>
+              <div class="invalid-feedback">
+                Password must be at least 8 characters.
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Options -->
+          <div class="form-options">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember me</label>
+            </div>
+            <a href="patient_passreset.html" class="forgot-password" id="forgotPassword">Forgot password?</a>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            </button>
+            <a href="patient_reg.html" class="btn btn-outline">Register</a>
+          </div>
+
+          <!-- Social Login Divider -->
+          <div class="social-login">
+            <div class="social-divider">
+              <div class="divider-line"></div>
+              <div class="divider-text">or continue with</div>
+              <div class="divider-line"></div>
+            </div>
+            <div class="social-buttons">
+              <a href="#" class="social-btn google" title="Sign in with Google">
+                <i class="bi bi-google"></i>
+              </a>
+              <a href="#" class="social-btn facebook" title="Sign in with Facebook">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="social-btn apple" title="Sign in with Apple">
+                <i class="bi bi-apple"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Footer Links -->
+          <div class="login-footer">
+            By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize AOS animation
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      this.classList.toggle('bi-eye-fill');
+      this.classList.toggle('bi-eye-slash-fill');
+    });
+
+    // Form validation
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      if (!form.checkValidity()) {
+        event.stopPropagation();
+        form.classList.add('was-validated');
+        return;
+      }
+      
+      // Simulate login
+      const loginBtn = document.getElementById('loginBtn');
+      const btnText = loginBtn.querySelector('.btn-text');
+      const spinner = loginBtn.querySelector('.spinner-border');
+      
+      btnText.textContent = 'Signing in...';
+      spinner.classList.remove('d-none');
+      loginBtn.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Redirect to dashboard on successful login
+        window.location.href = 'patient_dashboard.html';
+      }, 1500);
+    });
+
+    
+  </script>
+</body>
+</html>

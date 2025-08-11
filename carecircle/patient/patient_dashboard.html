@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CareCircle Patient Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #e6f0ff;
+      --secondary: #3f37c9;
+      --success: #4cc9f0;
+      --info: #4895ef;
+      --warning: #f8961e;
+      --danger: #f72585;
+      --dark: #212529;
+      --light: #f8f9fa;
+      --bg-light: #f8fbff;
+      --sidebar-width: 280px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-light);
+      color: #495057;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100vh;
+      width: var(--sidebar-width);
+      position: fixed;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      color: white;
+      padding-top: 1.5rem;
+      z-index: 1000;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-brand img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .sidebar-brand h4 {
+      font-weight: 700;
+      margin-bottom: 0;
+      color: white;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      padding: 0.75rem 1.5rem;
+      margin: 0.25rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar .nav-link:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(5px);
+    }
+
+    .sidebar .nav-link.active {
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    .sidebar .nav-link i {
+      margin-right: 12px;
+      font-size: 1.1rem;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      transition: all 0.3s ease;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: white;
+      padding: 1.25rem 2rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .welcome {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .notification-badge {
+      position: relative;
+      margin-right: 1.5rem;
+    }
+
+    .badge-counter {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      font-size: 0.6rem;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+
+    /* Dashboard Cards */
+    .dashboard-card {
+      border: none;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+      height: 100%;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+
+    .card-footer-link {
+      display: flex;
+      align-items: center;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .card-footer-link i {
+      transition: transform 0.3s ease;
+    }
+
+    .card-footer-link:hover i {
+      transform: translateX(3px);
+    }
+
+    /* Stats Card */
+    .stats-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      color: white;
+      padding: 1.5rem;
+    }
+
+    .stats-card::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .stats-card .stats-icon {
+      font-size: 2.5rem;
+      opacity: 0.5;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    /* Recent Activity */
+    .activity-item {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .activity-item::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      height: 100%;
+      width: 2px;
+      background: var(--primary-light);
+    }
+
+    .activity-badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid white;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.show {
+        transform: translateX(0);
+      }
+      
+      .main-content {
+        margin-left: 0;
+      }
+      
+      .sidebar-toggler {
+        display: block !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    /* Animation Delays */
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+     
+      <h4>CareCircle</h4>
+    </div>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a href="#" class="nav-link active">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="bi bi-calendar-check"></i>
+          <span>Appointments</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="bi bi-folder2-open"></i>
+          <span>Medical Records</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="bi bi-heart-pulse"></i>
+          <span>Vitals</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="bi bi-chat-left-text"></i>
+          <span>Messages</span>
+          <span class="badge bg-danger badge-counter ms-auto">3</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="bi bi-prescription2"></i>
+          <span>Prescriptions</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <i class="bi bi-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+      <li class="nav-item mt-4">
+        <a href="patient.html" class="nav-link">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="d-flex align-items-center">
+        <button class="btn btn-link text-dark d-lg-none sidebar-toggler me-3 d-none">
+          <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+        </button>
+        <div class="welcome animate__animated animate__fadeIn">Welcome back, Sarah! 👋</div>
+      </div>
+      <div class="user-info">
+        <div class="notification-badge">
+          <i class="bi bi-bell fs-5"></i>
+          <span class="badge bg-danger badge-counter">2</span>
+        </div>
+        <img src="https://i.pravatar.cc/150?img=5" alt="Avatar" class="user-avatar">
+      </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="container-fluid py-4">
+      <!-- Stats Cards -->
+      <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+          <div class="stats-card bg-primary animate__animated animate__fadeInUp">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h5 class="fw-bold">Upcoming Appointments</h5>
+                <h3 class="mb-0">2</h3>
+                <p class="mb-0 text-white-50">Next: Today, 10:00 AM</p>
+              </div>
+              <i class="bi bi-calendar3 stats-icon"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+          <div class="stats-card bg-success animate__animated animate__fadeInUp delay-1">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h5 class="fw-bold">Unread Messages</h5>
+                <h3 class="mb-0">3</h3>
+                <p class="mb-0 text-white-50">From Dr. Smith</p>
+              </div>
+              <i class="bi bi-chat-left-dots stats-icon"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+          <div class="stats-card bg-warning animate__animated animate__fadeInUp delay-2">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h5 class="fw-bold">Pending Tests</h5>
+                <h3 class="mb-0">1</h3>
+                <p class="mb-0 text-white-50">Blood work results</p>
+              </div>
+              <i class="bi bi-clipboard2-pulse stats-icon"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-xl-3 col-md-6 mb-4">
+          <div class="stats-card bg-danger animate__animated animate__fadeInUp delay-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h5 class="fw-bold">Prescriptions</h5>
+                <h3 class="mb-0">4</h3>
+                <p class="mb-0 text-white-50">1 needs refill</p>
+              </div>
+              <i class="bi bi-capsule stats-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Row -->
+      <div class="row">
+        <!-- Quick Actions -->
+        <div class="col-lg-4 mb-4">
+          <div class="card dashboard-card h-100" data-aos="fade-up">
+            <div class="card-body">
+              <h5 class="card-title fw-bold mb-4">Quick Actions</h5>
+              <div class="row g-3">
+                <div class="col-6">
+                  <a href="#" class="card dashboard-card text-center p-3 text-decoration-none">
+                    <i class="bi bi-calendar-plus card-icon"></i>
+                    <h6 class="card-title">Book Appointment</h6>
+                  </a>
+                </div>
+                <div class="col-6">
+                  <a href="#" class="card dashboard-card text-center p-3 text-decoration-none">
+                    <i class="bi bi-file-earmark-medical card-icon"></i>
+                    <h6 class="card-title">View Records</h6>
+                  </a>
+                </div>
+                <div class="col-6">
+                  <a href="#" class="card dashboard-card text-center p-3 text-decoration-none">
+                    <i class="bi bi-chat-square-dots card-icon"></i>
+                    <h6 class="card-title">Message Doctor</h6>
+                  </a>
+                </div>
+                <div class="col-6">
+                  <a href="#" class="card dashboard-card text-center p-3 text-decoration-none">
+                    <i class="bi bi-capsule card-icon"></i>
+                    <h6 class="card-title">Refill Prescription</h6>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Appointments -->
+        <div class="col-lg-4 mb-4">
+          <div class="card dashboard-card h-100" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title fw-bold mb-0">Upcoming Appointments</h5>
+                <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+              </div>
+              
+              <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action border-0 py-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <h6 class="mb-1 fw-bold">Dr. Smith</h6>
+                      <p class="mb-1 small text-muted">Cardiology Consultation</p>
+                    </div>
+                    <div class="text-end">
+                      <span class="badge bg-primary rounded-pill">Today</span>
+                      <p class="mb-0 small">10:00 AM</p>
+                    </div>
+                  </div>
+                </a>
+                
+                <a href="#" class="list-group-item list-group-item-action border-0 py-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <h6 class="mb-1 fw-bold">Dr. Johnson</h6>
+                      <p class="mb-1 small text-muted">Follow-up Visit</p>
+                    </div>
+                    <div class="text-end">
+                      <span class="badge bg-info rounded-pill">Tomorrow</span>
+                      <p class="mb-0 small">2:30 PM</p>
+                    </div>
+                  </div>
+                </a>
+                
+                <a href="#" class="list-group-item list-group-item-action border-0 py-3">
+                  <div class="d-flex justify-content-between">
+                    <div>
+                      <h6 class="mb-1 fw-bold">Lab Test</h6>
+                      <p class="mb-1 small text-muted">Blood Work</p>
+                    </div>
+                    <div class="text-end">
+                      <span class="badge bg-secondary rounded-pill">Aug 18</span>
+                      <p class="mb-0 small">9:00 AM</p>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Health Summary -->
+        <div class="col-lg-4 mb-4">
+          <div class="card dashboard-card h-100" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-body">
+              <h5 class="card-title fw-bold mb-4">Health Summary</h5>
+              
+              <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="small">Blood Pressure</span>
+                  <span class="small fw-bold">120/80</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                  <div class="progress-bar bg-success" role="progressbar" style="width: 100%"></div>
+                </div>
+              </div>
+              
+              <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="small">Heart Rate</span>
+                  <span class="small fw-bold">72 bpm</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                  <div class="progress-bar bg-info" role="progressbar" style="width: 85%"></div>
+                </div>
+              </div>
+              
+              <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="small">Blood Sugar</span>
+                  <span class="small fw-bold">98 mg/dL</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                  <div class="progress-bar bg-warning" role="progressbar" style="width: 90%"></div>
+                </div>
+              </div>
+              
+              <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="small">Weight</span>
+                  <span class="small fw-bold">68 kg</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                  <div class="progress-bar bg-primary" role="progressbar" style="width: 75%"></div>
+                </div>
+              </div>
+              
+              <a href="#" class="card-footer-link">
+                View detailed vitals <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row -->
+      <div class="row">
+        <!-- Recent Activity -->
+        <div class="col-lg-6 mb-4">
+          <div class="card dashboard-card h-100" data-aos="fade-up">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title fw-bold mb-0">Recent Activity</h5>
+                <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+              </div>
+              
+              <div class="activity-list">
+                <div class="activity-item">
+                  <div class="activity-badge"></div>
+                  <div class="activity-content">
+                    <h6 class="fw-bold mb-1">Appointment Confirmed</h6>
+                    <p class="small text-muted mb-1">Your appointment with Dr. Smith has been confirmed for today at 10:00 AM</p>
+                    <span class="small text-muted">2 hours ago</span>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="activity-badge"></div>
+                  <div class="activity-content">
+                    <h6 class="fw-bold mb-1">New Test Results</h6>
+                    <p class="small text-muted mb-1">Your blood test results from August 5 are now available</p>
+                    <span class="small text-muted">Yesterday</span>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="activity-badge"></div>
+                  <div class="activity-content">
+                    <h6 class="fw-bold mb-1">New Message</h6>
+                    <p class="small text-muted mb-1">Dr. Johnson sent you a message about your prescription</p>
+                    <span class="small text-muted">2 days ago</span>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="activity-badge"></div>
+                  <div class="activity-content">
+                    <h6 class="fw-bold mb-1">Prescription Refilled</h6>
+                    <p class="small text-muted mb-1">Your prescription for Metformin has been refilled</p>
+                    <span class="small text-muted">3 days ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medications -->
+        <div class="col-lg-6 mb-4">
+          <div class="card dashboard-card h-100" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title fw-bold mb-0">Current Medications</h5>
+                <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+              </div>
+              
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <thead>
+                    <tr>
+                      <th scope="col">Medication</th>
+                      <th scope="col">Dosage</th>
+                      <th scope="col">Frequency</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Metformin</td>
+                      <td>500mg</td>
+                      <td>2x daily</td>
+                      <td><span class="badge bg-success">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>Lisinopril</td>
+                      <td>10mg</td>
+                      <td>1x daily</td>
+                      <td><span class="badge bg-success">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>Atorvastatin</td>
+                      <td>20mg</td>
+                      <td>1x daily</td>
+                      <td><span class="badge bg-warning">Needs refill</span></td>
+                    </tr>
+                    <tr>
+                      <td>Albuterol</td>
+                      <td>90mcg</td>
+                      <td>As needed</td>
+                      <td><span class="badge bg-success">Active</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <div class="alert alert-warning mt-3">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Atorvastatin</strong> will run out in 5 days. Request a refill now.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS animation
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+    
+    // Sidebar toggle for mobile
+    document.querySelector('.sidebar-toggler').addEventListener('click', function() {
+      document.querySelector('.sidebar').classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

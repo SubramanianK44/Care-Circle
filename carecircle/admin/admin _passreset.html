@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareCircle Admin — Forgot Password</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #fd7e14;
+      --primary-dark: #e8590c;
+      --primary-light: #ffc078;
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --card-radius: 20px;
+      --max-width: 480px;
+      --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fff5eb 0%, #fffdf9 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .split-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+    }
+    
+    @media (max-width: 992px) {
+      .split-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 1.5rem;
+      }
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      position: relative;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      height: 100%;
+      min-height: 500px;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+    }
+    
+    .hero-panel:hover {
+      transform: translateY(-5px);
+    }
+    
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1580281657521-944a6a9b64dd?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.02);
+      transition: transform 8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .hero-panel:hover .hero-bg {
+      transform: scale(1.08);
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(253, 126, 20, 0.7), rgba(232, 89, 12, 0.5));
+      mix-blend-mode: multiply;
+    }
+    
+    .hero-content {
+      position: absolute;
+      left: 2.5rem;
+      bottom: 2.5rem;
+      color: white;
+      z-index: 10;
+      max-width: 70%;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hero-content h2 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    
+    .hero-content p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+    
+    /* Login Panel */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 1rem;
+    }
+    
+    .login-card {
+      width: 100%;
+      max-width: var(--max-width);
+      background: var(--glass-bg);
+      border-radius: var(--card-radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: var(--transition);
+    }
+    
+    .login-card:hover {
+      box-shadow: 0 15px 30px rgba(253, 126, 20, 0.15);
+      transform: translateY(-3px);
+    }
+    
+    .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    
+    .logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 10px 25px rgba(253, 126, 20, 0.25);
+      font-weight: 700;
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+    
+    .logo:hover {
+      transform: rotate(10deg) scale(1.05);
+    }
+    
+    .login-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .login-header h3 {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .login-header p {
+      color: rgba(6, 20, 60, 0.8);
+      font-size: 0.95rem;
+    }
+    
+    /* Form Elements */
+    .form-label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      color: #555;
+    }
+    
+    .form-control {
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(253, 126, 20, 0.15);
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.25rem rgba(253, 126, 20, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    .input-group-text {
+      background-color: white;
+      border: 1px solid rgba(253, 126, 20, 0.15);
+      border-right: none;
+    }
+    
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      border: none;
+      border-radius: 12px;
+      padding: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 20px rgba(253, 126, 20, 0.25);
+      transition: var(--transition);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(253, 126, 20, 0.35);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    
+    /* Back Link */
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: rgba(6, 20, 60, 0.8);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .back-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    
+    /* Help Text */
+    .help-text {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #6c757d;
+    }
+    
+    .help-text a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .help-text a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Success Message */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+      background: rgba(40, 167, 69, 0.1);
+      border-radius: 12px;
+      margin-top: 1rem;
+      color: #28a745;
+    }
+    
+    .success-message i {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero-panel {
+        display: none;
+      }
+      
+      .login-card {
+        padding: 2rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .login-card {
+        padding: 1.5rem;
+      }
+      
+      .logo {
+        width: 60px;
+        height: 60px;
+        font-size: 1.3rem;
+      }
+      
+      .login-header h3 {
+        font-size: 1.5rem;
+      }
+    }
+    
+    /* Loading Animation */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .spinner {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s ease-in-out infinite;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="split-container">
+    <!-- Hero Panel -->
+    <div class="hero-panel animate__animated animate__fadeInLeft" data-aos="fade-right" data-aos-duration="800">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h2>Admin Password Recovery</h2>
+        <p>Secure password reset process for authorized administrators only. We'll verify your identity before sending a reset link.</p>
+      </div>
+    </div>
+
+    <!-- Login Panel -->
+    <div class="login-container">
+      <div class="login-card animate__animated animate__fadeInRight" data-aos="fade-left" data-aos-duration="800">
+        <div class="logo-wrapper">
+          <div class="logo animate__animated animate__bounceIn">AD</div>
+        </div>
+        
+        <div class="login-header">
+          <h3>Reset Your Password</h3>
+          <p>Enter your admin credentials to receive a reset link</p>
+        </div>
+        
+        <form id="resetForm" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label">Admin Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+              <input type="email" class="form-control" id="email" placeholder="admin@carecircle.com" required>
+            </div>
+            <div class="invalid-feedback">
+              Please provide a valid admin email address.
+            </div>
+          </div>
+          
+          <div id="successMessage" class="success-message animate__animated animate__fadeIn">
+            <i class="bi bi-check-circle-fill"></i>
+            <p>If this admin account exists, a reset link has been sent to the registered email.</p>
+          </div>
+          
+          <div class="d-grid gap-2 mb-3">
+            <button class="btn btn-primary" type="submit" id="resetBtn">
+              <span id="btnText">Send Reset Link</span>
+              <span id="btnSpinner" class="spinner" style="display: none;"></span>
+            </button>
+          </div>
+          
+          <a href="admin.html" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Admin Login
+          </a>
+          
+          <div class="help-text">
+            Didn't receive the email? Check your <strong>spam folder</strong> or<br>
+            <a href="mailto:support@carecircle.com">contact our support team</a> for assistance.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize AOS animation
+    AOS.init({
+      once: true,
+      easing: 'ease-out-quad'
+    });
+    
+    // Form validation and submission
+    const form = document.getElementById('resetForm');
+    const successMessage = document.getElementById('successMessage');
+    
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      
+      if (form.checkValidity()) {
+        sendResetLink();
+      }
+      
+      form.classList.add('was-validated');
+    }, false);
+    
+    // Send reset link function
+    function sendResetLink() {
+      const btn = document.getElementById('resetBtn');
+      const btnText = document.getElementById('btnText');
+      const spinner = document.getElementById('btnSpinner');
+      
+      // Show loading state
+      btn.disabled = true;
+      btnText.textContent = 'Sending...';
+      spinner.style.display = 'inline-block';
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Reset button state
+        btn.disabled = false;
+        btnText.textContent = 'Send Reset Link';
+        spinner.style.display = 'none';
+        
+        // Show success message
+        successMessage.style.display = 'block';
+        successMessage.classList.add('animate__fadeIn');
+        
+        // Hide form and show success (optional)
+        // form.style.display = 'none';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

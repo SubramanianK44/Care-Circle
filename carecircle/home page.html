@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareCircle – Premium Home Healthcare Services</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --secondary: #10b981;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --light-gray: #e2e8f0;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+    
+    /* Navbar */
+    .navbar {
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .navbar.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      background-color: rgba(255, 255, 255, 0.98);
+    }
+    
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .nav-link {
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 1rem;
+    }
+    
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover:after {
+      width: 100%;
+    }
+    
+    /* Buttons */
+    .btn-gradient {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+    
+    .btn-gradient:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+      color: white;
+    }
+    
+    .btn-outline-gradient {
+      border: 2px solid transparent;
+      background: linear-gradient(white, white) padding-box, 
+                  linear-gradient(45deg, var(--primary), var(--secondary)) border-box;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-outline-gradient:hover {
+      background: linear-gradient(45deg, var(--primary), var(--secondary)) border-box;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://images.unsplash.com/photo-1580281657521-944a6a9b64dd?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      z-index: 2;
+      position: relative;
+    }
+    
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    
+    .text-gradient {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Shapes in Hero */
+    .hero-shape {
+      position: absolute;
+      opacity: 0.1;
+    }
+    
+    .shape-1 {
+      width: 400px;
+      height: 400px;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      top: -100px;
+      right: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    .shape-2 {
+      width: 300px;
+      height: 300px;
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      bottom: -50px;
+      left: -50px;
+      animation: float 10s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+    
+    /* Section Styling */
+    .section {
+      padding: 6rem 0;
+      position: relative;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 4px;
+      bottom: -10px;
+      left: 0;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+    
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Steps */
+    .step-card {
+      position: relative;
+      padding: 2rem;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .step-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      opacity: 0;
+      z-index: -1;
+      transition: all 0.3s ease;
+    }
+    
+    .step-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .step-card:hover:before {
+      opacity: 0.05;
+    }
+    
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Stats */
+    .stats-section {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stat-item {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .stats-pattern {
+      position: absolute;
+      opacity: 0.05;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    
+    /* Testimonials */
+    .testimonial-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+    
+    .testimonial-card:before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--light-gray);
+      font-family: serif;
+      line-height: 1;
+      z-index: 0;
+    }
+    
+    .testimonial-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    
+    .testimonial-author img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 1rem;
+    }
+    
+    .testimonial-rating {
+      color: #f59e0b;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 5rem 0;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-pattern {
+      position: absolute;
+      opacity: 0.05;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    
+    .cta-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 5rem 0 2rem;
+    }
+    
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .footer-links h5 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.75rem;
+    }
+    
+    .footer-links h5:after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 3px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+    }
+    
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+    
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      margin-right: 0.75rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      margin-top: 3rem;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      
+      .section {
+        padding: 4rem 0;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 1.8rem;
+      }
+      
+      .btn-gradient, .btn-outline-gradient {
+        padding: 0.6rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">CareCircle</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#caregivers">Caregivers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <a class="btn btn-gradient" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+              <i class="bi bi-person me-2"></i>Login
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Login to CareCircle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-grid gap-3">
+            <a href="patient/patient.html" class="btn btn-outline-primary btn-lg">
+              <i class="bi bi-person me-2"></i>Patient Login
+            </a>
+            <a href="caregiver/caregive_login.html" class="btn btn-outline-success btn-lg">
+              <i class="bi bi-heart-pulse me-2"></i>Caregiver Login
+            </a>
+            <a href="admin/admin.html" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-shield-lock me-2"></i>Admin Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="shape-1 hero-shape"></div>
+    <div class="shape-2 hero-shape"></div>
+    
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-up">
+          <h1 class="hero-title">Premium <span class="text-gradient">Home Healthcare</span> Services</h1>
+          <p class="hero-subtitle">Certified nurses and caregivers providing compassionate care in the comfort of your home.</p>
+          <div class="d-flex gap-3">
+            <a href="#services" class="btn btn-gradient btn-lg">Our Services</a>
+            <a href="#contact" class="btn btn-outline-gradient btn-lg">Contact Us</a>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block" data-aos="fade-left">
+          <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=800&q=80" alt="Nurse helping elderly patient" class="img-fluid rounded-3 shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="About CareCircle" class="img-fluid rounded-3 shadow">
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <h2 class="section-title">About CareCircle</h2>
+          <p class="lead">Our mission is to bring compassionate, professional healthcare directly to your home.</p>
+          <p>CareCircle was founded with a simple goal: to provide exceptional home healthcare services that allow patients to recover and thrive in the comfort of their own homes. We understand that healing happens best in familiar surroundings, surrounded by loved ones.</p>
+          <p>Our team of certified nurses and caregivers are carefully selected for their expertise, compassion, and dedication to patient care. We serve elderly individuals, post-surgery patients, and families needing daily medical support.</p>
+          <div class="mt-4">
+            <a href="#" class="btn btn-gradient">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Getting started with CareCircle is simple and straightforward</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-card text-center p-4">
+            <div class="step-number mx-auto">1</div>
+            <h4 class="mt-3 mb-3">Book Your Service</h4>
+            <p>Choose from our range of services, select your preferred schedule, and book instantly through our platform or by phone.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-card text-center p-4">
+            <div class="step-number mx-auto">2</div>
+            <h4 class="mt-3 mb-3">Meet Your Caregiver</h4>
+            <p>Our certified professional arrives at your home at the scheduled time, ready to provide personalized care.</p>
+          </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-card text-center p-4">
+            <div class="step-number mx-auto">3</div>
+            <h4 class="mt-3 mb-3">Track & Manage</h4>
+            <p>Monitor care progress, access health records, and communicate with your caregiver through our secure portal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Comprehensive home healthcare solutions tailored to your needs</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-person-hearts card-icon"></i>
+              <h4 class="card-title">Full-Time Nursing Care</h4>
+              <p class="card-text">24/7 in-house nursing for critical and long-term patients with specialized needs.</p>
+              <a href="#" class="btn btn-outline-primary mt-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-activity card-icon"></i>
+              <h4 class="card-title">Physiotherapy</h4>
+              <p class="card-text">Professional rehabilitation sessions to restore mobility and reduce pain.</p>
+              <a href="#" class="btn btn-outline-primary mt-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-capsule card-icon"></i>
+              <h4 class="card-title">Medication Management</h4>
+              <p class="card-text">Timely medication administration and monitoring by trained professionals.</p>
+              <a href="#" class="btn btn-outline-primary mt-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-heart-pulse card-icon"></i>
+              <h4 class="card-title">Elderly Care</h4>
+              <p class="card-text">Compassionate assistance with daily activities and companionship for seniors.</p>
+              <a href="#" class="btn btn-outline-primary mt-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-hospital card-icon"></i>
+              <h4 class="card-title">Post-Hospital Care</h4>
+              <p class="card-text">Seamless transition from hospital to home with professional recovery support.</p>
+              <a href="#" class="btn btn-outline-primary mt-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-thermometer card-icon"></i>
+              <h4 class="card-title">Chronic Condition Care</h4>
+              <p class="card-text">Specialized care for diabetes, dementia, Parkinson's and other chronic conditions.</p>
+              <a href="#" class="btn btn-outline-primary mt-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Why Choose CareCircle</h2>
+        <p class="section-subtitle">We're committed to providing the highest standard of home healthcare</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <div class="card">
+            <div class="card-body p-4">
+              <i class="bi bi-shield-check card-icon"></i>
+              <h4 class="card-title">Verified Professionals</h4>
+              <p class="card-text">All caregivers undergo rigorous background checks, verification, and continuous training.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card">
+            <div class="card-body p-4">
+              <i class="bi bi-calendar-check card-icon"></i>
+              <h4 class="card-title">Flexible Scheduling</h4>
+              <p class="card-text">Services available 24/7 with flexible hours to meet your specific needs.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card">
+            <div class="card-body p-4">
+              <i class="bi bi-phone card-icon"></i>
+              <h4 class="card-title">Real-Time Updates</h4>
+              <p class="card-text">Receive daily reports and communicate directly with your caregiver.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+          <div class="card">
+            <div class="card-body p-4">
+              <i class="bi bi-cash-coin card-icon"></i>
+              <h4 class="card-title">Transparent Pricing</h4>
+              <p class="card-text">No hidden fees with clear, upfront pricing for all our services.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card">
+            <div class="card-body p-4">
+              <i class="bi bi-clipboard2-pulse card-icon"></i>
+              <h4 class="card-title">Personalized Care Plans</h4>
+              <p class="card-text">Customized care strategies developed with doctors and family members.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card">
+            <div class="card-body p-4">
+              <i class="bi bi-heart card-icon"></i>
+              <h4 class="card-title">Compassionate Approach</h4>
+              <p class="card-text">We treat every patient with the dignity, respect, and compassion they deserve.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-pattern"></div>
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-6 col-md-3 mb-5 mb-md-0" data-aos="fade-up">
+          <div class="stat-item">
+            <div class="stat-number" data-count="500">0</div>
+            <div class="stat-label">Certified Caregivers</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-3 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-item">
+            <div class="stat-number" data-count="1200">0</div>
+            <div class="stat-label">Families Served</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-item">
+            <div class="stat-number" data-count="24">0</div>
+            <div class="stat-label">Hour Availability</div>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-item">
+            <div class="stat-number" data-count="98">0</div>
+            <div class="stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-subtitle">Hear from families who have experienced our care</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="testimonial-rating">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-4">"CareCircle made recovery so much easier for my father after his hip surgery. The nurse was professional, caring, and went above and beyond."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Priya Sharma">
+                <div>
+                  <h6 class="mb-0">Priya Sharma</h6>
+                  <small>Daughter of Patient</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="testimonial-rating">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-4">"The daily updates and professionalism of our caregiver gave us peace of mind while caring for my mother with dementia."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Arjun Mehta">
+                <div>
+                  <h6 class="mb-0">Arjun Mehta</h6>
+                  <small>Son of Patient</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="testimonial-rating">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-half"></i>
+              </div>
+              <p class="mb-4">"24/7 emergency support was a lifesaver when my husband had complications after heart surgery. Immediate response and expert care."</p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Kavita Rao">
+                <div>
+                  <h6 class="mb-0">Kavita Rao</h6>
+                  <small>Wife of Patient</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-section text-center" data-aos="zoom-in">
+        <div class="cta-pattern"></div>
+        <h2 class="cta-title">Ready to Experience Premium Home Care?</h2>
+        <p class="lead mb-4">Join thousands of families who trust CareCircle for their loved ones' wellbeing.</p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="#" class="btn btn-light btn-lg px-4">Book a Consultation</a>
+          <a href="tel:+919876543210" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-telephone me-2"></i>Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0">
+          <a href="#" class="footer-logo">CareCircle</a>
+          <p>Providing compassionate, professional home healthcare services across India. Our certified caregivers bring quality care to your doorstep.</p>
+          <div class="social-links mt-4">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-4 col-lg-2 mb-4 mb-md-0">
+          <div class="footer-links">
+            <h5>Services</h5>
+            <ul>
+              <li><a href="#">Nursing Care</a></li>
+              <li><a href="#">Elderly Care</a></li>
+              <li><a href="#">Physiotherapy</a></li>
+              <li><a href="#">Post-Surgery Care</a></li>
+              <li><a href="#">Chronic Care</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-6 col-md-4 col-lg-2 mb-4 mb-md-0">
+          <div class="footer-links">
+            <h5>Company</h5>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Partners</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div id="contact" class="col-md-4 col-lg-4">
+          <div class="footer-links">
+            <h5>Contact Us</h5>
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <i class="bi bi-geo-alt me-2"></i> 123 Health Avenue, Mumbai, MH 400001
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-telephone me-2"></i> +91 98765 43210
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-envelope me-2"></i> support@carecircle.com
+              </li>
+              <li class="mb-3">
+                <i class="bi bi-clock me-2"></i> 24/7 Emergency Support
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <p class="mb-0">&copy; 2025 CareCircle. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <a href="#" class="me-3">Privacy Policy</a>
+            <a href="#" class="me-3">Terms of Service</a>
+            <a href="#">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="btn btn-gradient btn-lg rounded-circle shadow back-to-top" id="backToTop">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize AOS animation
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    // Back to top button
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        backToTopButton.style.opacity = '1';
+        backToTopButton.style.visibility = 'visible';
+      } else {
+        backToTopButton.style.opacity = '0';
+        backToTopButton.style.visibility = 'hidden';
+      }
+    });
+    
+    backToTopButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // Counter animation
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+    
+    function animateCounters() {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-count');
+        const count = +counter.innerText;
+        const increment = target / speed;
+        
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(animateCounters, 1);
+        } else {
+          counter.innerText = target;
+        }
+      });
+    }
+    
+    // Start counter animation when stats section is in view
+    const statsSection = document.querySelector('.stats-section');
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        animateCounters();
+        observer.unobserve(statsSection);
+      }
+    }, { threshold: 0.5 });
+    
+    observer.observe(statsSection);
+  </script>
+</body>
+</html>
